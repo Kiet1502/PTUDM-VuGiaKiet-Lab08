@@ -25,7 +25,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C6');
+mongoose.connect('mongodb://127.0.0.1:27017/NNPTUD-C6')
+  .then(() => console.log('✅ Đã kết nối MongoDB!'))
+  .catch(err => console.error('❌ Lỗi kết nối:', err));
 mongoose.connection.on('connected', function () {
   console.log("connected");
 })
